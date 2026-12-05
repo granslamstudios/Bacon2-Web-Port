@@ -1,0 +1,18 @@
+name: Move Release File to Main
+on: workflow_dispatch
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release asset
+        run: curl -L "https://release-assets.githubusercontent.com/github-production-release-asset/1484189864/9f63bc61-69bd-4a8b-a8c6-e735b8a807ca?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-05T02%3A14%3A03Z&rscd=attachment%3B+filename%3Daudiogroup2.dat&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-05T01%3A14%3A01Z&ske=2026-12-05T02%3A14%3A03Z&sks=b&skv=2018-11-09&sig=%2FWrxA8zALttNrcDi9ljbOeOG3MT3GJMAKCZ3ue2XMfI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjQzNjU3OSwibmJmIjoxNzk2NDM0Nzc5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.-6WdRJpUdncpAFt4_emEZ10Xrzy4G7LYGVTkrWkURhU&response-content-disposition=attachment%3B%20filename%3Daudiogroup2.dat&response-content-type=application%2Foctet-stream" -o "audiogroup2.dat"
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add audiogroup2.dat
+          git commit -m "the thing that make it work"
+          git push
